@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-200649-EBD6-GudderConditionalRandomnessUniformAttenuation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $H$ be any finite-dimensional complex Hilbert space with identity $I$. Let $A=(A_x)_{x\\in\\Omega_A}$ and $B=(B_y)_{y\\in\\Omega_B}$ be finite positive operator-valued measures (POVMs) on $H$ with $m=|\\Omega_A|\\ge 1$ and $n=|\\Omega_B|\\ge 1$. Write $E\\circ F=E^{1/2}FE^{1/2}$ for the sequential product, where $E^{1/2}$ is the positive square root.\n\nSuppose $A$ and $B$ are conditionally random relative to each other, as in Condition (2).\n\n$$\n\\begin{aligned}\n(B\\mid A)_y &= \\sum_{x\\in\\Omega_A} A_x\\circ B_y = \\frac{1}{n}I\n&&\\text{for every }y\\in\\Omega_B,\\\\\n(A\\mid B)_x &= \\sum_{y\\in\\Omega_B} B_y\\circ A_x = \\frac{1}{m}I\n&&\\text{for every }x\\in\\Omega_A.\n\\end{aligned}\n$$\n\nMust each observable uniformly attenuate the other? That is, does Condition (1) hold for every $x\\in\\Omega_A$ and $y\\in\\Omega_B$?\n\n$$\nA_x\\circ B_y=\\frac{1}{n}A_x,\\qquad B_y\\circ A_x=\\frac{1}{m}B_y.\n$$",
+          "title": "Does conditional randomness imply uniform attenuation for finite quantum observables?",
+          "value": "The implication determines whether the two uniform conditioned observables force every individual sequential product to be a fixed fraction of its first effect. Together with Gudder’s forward implication it would give an equivalence for general finite POVMs."
+        },
+        "zh": {
+          "statement": "设 $H$ 是任意有限维复希尔伯特空间，单位算子为 $I$。设 $A=(A_x)_{x\\in\\Omega_A}$ 和 $B=(B_y)_{y\\in\\Omega_B}$ 是 $H$ 上的有限正算子值测度（POVM），其中 $m=|\\Omega_A|\\ge 1$、$n=|\\Omega_B|\\ge 1$。记效应的序贯积为 $E\\circ F=E^{1/2}FE^{1/2}$，其中 $E^{1/2}$ 取正平方根。\n\n假设 $A$ 和 $B$ 相对于彼此是条件随机的，即满足条件 (2)。\n\n$$\n\\begin{aligned}\n(B\\mid A)_y &= \\sum_{x\\in\\Omega_A} A_x\\circ B_y = \\frac{1}{n}I\n&& (y\\in\\Omega_B),\\\\\n(A\\mid B)_x &= \\sum_{y\\in\\Omega_B} B_y\\circ A_x = \\frac{1}{m}I\n&& (x\\in\\Omega_A).\n\\end{aligned}\n$$\n\n两个观测量是否必然彼此均匀衰减？也就是说，是否对每个 $x\\in\\Omega_A$ 和 $y\\in\\Omega_B$ 都成立条件 (1)？\n\n$$\nA_x\\circ B_y=\\frac{1}{n}A_x,\\qquad B_y\\circ A_x=\\frac{1}{m}B_y.\n$$",
+          "title": "有限量子观测量的条件随机性是否蕴含均匀衰减？",
+          "value": "这一蕴含关系说明在两个测量顺序中，条件观测量的均匀性是否足以使每一项序贯积都按固定比例衰减其首个效应。它与 Gudder 已证的正向蕴含一起，给出一般有限正算子值测度的等价判据。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Stan Gudder"
+        ],
+        "locator": "Section 2, p. 6, first paragraph after the proof of Theorem 2.1, specifically the converse of part (i). Conditions (1) and (2) are on p. 5.",
+        "path": "README.md",
+        "prior_credit": "Gudder proved that uniform attenuation implies conditional randomness and established equivalence for sharp observables in Theorem 2.1. TrureTuring proved the converse for all finite POVMs in finite dimension.",
+        "revision": "9ba66444ed3711d92b58dcf247b23f1789432fa9",
+        "sha256": "69e4c44a80f05b8a2dff842778cf12585d0ef2ce4d0208451b34ea361e143537"
+      },
+      "state": "preparing",
+      "target_digest": "f75b56b170c6530cdae17dcd25ebce89cfc0f6b9c4ed77e59835b7bcf6f8d184"
+    }
+  }
 }
