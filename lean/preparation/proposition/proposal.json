@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $H$ be any finite-dimensional complex Hilbert space with identity $I$. Let $A=(A_x)_{x\\in\\Omega_A}$ and $B=(B_y)_{y\\in\\Omega_B}$ be finite positive operator-valued measures (POVMs) on $H$",
+      "id": "ambient-space-and-observables",
+      "lean_fragment": "∀ (d m n : ℕ) (A : Fin m → Matrix (Fin d) (Fin d) ℂ)\n    (B : Fin n → Matrix (Fin d) (Fin d) ℂ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$m=|\\Omega_A|\\ge 1$ and $n=|\\Omega_B|\\ge 1$",
+      "id": "positive-outcome-counts",
+      "lean_fragment": "0 < m → 0 < n → gudderIsPOVM A → gudderIsPOVM B →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each $A_x$ and $B_y$ is positive semidefinite. The POVM normalizations are $\\sum_{x\\in\\Omega_A} A_x=I$ and $\\sum_{y\\in\\Omega_B} B_y=I$.",
+      "id": "positivity-and-normalization",
+      "lean_fragment": "def gudderIsPOVM {d k : ℕ} (A : Fin k → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  (∀ x, (A x).PosSemidef) ∧ ∑ x, A x = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $E\\circ F=E^{1/2}FE^{1/2}$ for the sequential product, where $E^{1/2}$ is the positive square root.",
+      "id": "sequential-product",
+      "lean_fragment": "CFC.sqrt E * F * CFC.sqrt E",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(B\\mid A)_y &= \\sum_{x\\in\\Omega_A} A_x\\circ B_y = \\frac{1}{n}I\n&&\\text{for every }y\\in\\Omega_B,\\\\",
+      "id": "conditioned-b-after-a",
+      "lean_fragment": "(∀ y, (∑ x, gudderSequentialProduct (A x) (B y)) = (1 / n : ℂ) • 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(A\\mid B)_x &= \\sum_{y\\in\\Omega_B} B_y\\circ A_x = \\frac{1}{m}I\n&&\\text{for every }x\\in\\Omega_A.",
+      "id": "conditioned-a-after-b",
+      "lean_fragment": "(∀ x, (∑ y, gudderSequentialProduct (B y) (A x)) = (1 / m : ℂ) • 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must each observable uniformly attenuate the other? That is, does Condition (1) hold for every $x\\in\\Omega_A$ and $y\\in\\Omega_B$?\n\n$$\nA_x\\circ B_y=\\frac{1}{n}A_x,\\qquad B_y\\circ A_x=\\frac{1}{m}B_y.\n$$",
+      "id": "uniform-attenuation-converse",
+      "lean_fragment": "→\n    ∀ x y, gudderSequentialProduct (A x) (B y) = (1 / n : ℂ) • A x ∧\n      gudderSequentialProduct (B y) (A x) = (1 / m : ℂ) • B y",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9ba66444ed3711d92b58dcf247b23f1789432fa9",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the converse of Theorem 2.1(i) in finite matrix coordinates for general finite POVMs. It makes both measurement orders and their distinct outcome counts explicit.",
+      "credit": "Stan Gudder posed the converse in Section 2 of arXiv:2110.03099v1 and proved the forward implication and sharp-case equivalence. The pinned TrureTuring result supplies the general converse.",
+      "motivation": "Condition (2) constrains the sum of the sequential measurement effects over the unread outcome. Gudder asks whether these two families of constraints determine every pairwise product.",
+      "statement": "Let $H$ be any finite-dimensional complex Hilbert space with identity $I$. Let $A=(A_x)_{x\\in\\Omega_A}$ and $B=(B_y)_{y\\in\\Omega_B}$ be finite positive operator-valued measures (POVMs) on $H$ with $m=|\\Omega_A|\\ge 1$ and $n=|\\Omega_B|\\ge 1$. Write $E\\circ F=E^{1/2}FE^{1/2}$ for the sequential product, where $E^{1/2}$ is the positive square root.\n\nSuppose $A$ and $B$ are conditionally random relative to each other, as in Condition (2).\n\n$$\n\\begin{aligned}\n(B\\mid A)_y &= \\sum_{x\\in\\Omega_A} A_x\\circ B_y = \\frac{1}{n}I\n&&\\text{for every }y\\in\\Omega_B,\\\\\n(A\\mid B)_x &= \\sum_{y\\in\\Omega_B} B_y\\circ A_x = \\frac{1}{m}I\n&&\\text{for every }x\\in\\Omega_A.\n\\end{aligned}\n$$\n\nMust each observable uniformly attenuate the other? That is, does Condition (1) hold for every $x\\in\\Omega_A$ and $y\\in\\Omega_B$?\n\n$$\nA_x\\circ B_y=\\frac{1}{n}A_x,\\qquad B_y\\circ A_x=\\frac{1}{m}B_y.\n$$",
+      "title": "Does conditional randomness imply uniform attenuation for finite quantum observables?"
+    },
+    "zh": {
+      "contribution": "冻结命题在有限维矩阵坐标中表述定理 2.1(i) 的逆向，适用于一般有限正算子值测度，并显式保留两个测量顺序及对应的结果数。",
+      "credit": "Stan Gudder 在 arXiv:2110.03099v1 第 2 节提出逆向问题，并证明正向蕴含及锐观测量情形的等价性。固定的 TrureTuring 声明证明一般逆向。",
+      "motivation": "条件 (2) 约束对首次测量结果求和后得到的条件观测量。Gudder 询问两个测量顺序的这些约束能否确定每对效应的序贯积。",
+      "statement": "设 $H$ 是任意有限维复希尔伯特空间，单位算子为 $I$。设 $A=(A_x)_{x\\in\\Omega_A}$ 和 $B=(B_y)_{y\\in\\Omega_B}$ 是 $H$ 上的有限正算子值测度（POVM），其中 $m=|\\Omega_A|\\ge 1$、$n=|\\Omega_B|\\ge 1$。记效应的序贯积为 $E\\circ F=E^{1/2}FE^{1/2}$，其中 $E^{1/2}$ 取正平方根。\n\n假设 $A$ 和 $B$ 相对于彼此是条件随机的，即满足条件 (2)。\n\n$$\n\\begin{aligned}\n(B\\mid A)_y &= \\sum_{x\\in\\Omega_A} A_x\\circ B_y = \\frac{1}{n}I\n&& (y\\in\\Omega_B),\\\\\n(A\\mid B)_x &= \\sum_{y\\in\\Omega_B} B_y\\circ A_x = \\frac{1}{m}I\n&& (x\\in\\Omega_A).\n\\end{aligned}\n$$\n\n两个观测量是否必然彼此均匀衰减？也就是说，是否对每个 $x\\in\\Omega_A$ 和 $y\\in\\Omega_B$ 都成立条件 (1)？\n\n$$\nA_x\\circ B_y=\\frac{1}{n}A_x,\\qquad B_y\\circ A_x=\\frac{1}{m}B_y.\n$$",
+      "title": "有限量子观测量的条件随机性是否蕴含均匀衰减？"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-200649-EBD6-GudderConditionalRandomnessUniformAttenuation",
+  "review_scope": {
+    "boundary_cases": "Dimension zero gives the unique zero-size operator. A one-outcome POVM consists of the identity. Singular and zero effects are allowed by the POVM definition.",
+    "correspondence": {
+      "conclusion": "For every pair of outcomes the product with A first is A x scaled by 1/n and the product with B first is B y scaled by 1/m.",
+      "correspondence": "An orthonormal basis identifies H with finite complex coordinates, and two finite bijections identify the outcome sets with Fin m and Fin n. The displayed operator identities become the exact two sums and two equalities in Lean.",
+      "definitions": "Section 1, pp. 2–3 defines the indexed finite observable, the positive-square-root sequential product, and the sum over the first observed outcome.",
+      "hypotheses": "The counts m and n are positive. Both effect families are PSD and normalized. Each conditioned observable has uniform effects in its own outcome type.",
+      "reviewer": "site-review-EqwQ9_Y83BonD7LLItkHwZGWVwH995Fvwzlnj8e2Ggc",
+      "scope": "The registered question is the general-POVM converse of part (i). The part (ii) wording and the research questions in Section 4 have their own source coordinates.",
+      "source_statement": "Section 2, p. 6, first paragraph after the proof of Theorem 2.1 asks for the converse of part (i). The two numbered conditions and the theorem occur on p. 5."
+    },
+    "dependencies": "The target uses the Mathlib matrix PSD predicate, identity, finite sums, complex scalar multiplication and CFC square root. The pinned TrureTuring theorem is used by the proof file.",
+    "domains": "All finite-dimensional complex Hilbert spaces, two independently indexed finite POVMs and positive outcome counts. The target uses matrices and finite index types.",
+    "nonvacuity": "Gudder’s p. 16 scalar examples use every A effect equal to I/m and every B effect equal to I/n. They realize the antecedent in positive dimension and admit unsharp effects.",
+    "preparer": "site-publication-9ba66444ed3711d92b58dcf247b23f1789432fa9",
+    "reviewer": "site-review-EqwQ9_Y83BonD7LLItkHwZGWVwH995Fvwzlnj8e2Ggc",
+    "source_sha256": "69e4c44a80f05b8a2dff842778cf12585d0ef2ce4d0208451b34ea361e143537",
+    "target_digest": "f75b56b170c6530cdae17dcd25ebce89cfc0f6b9c4ed77e59835b7bcf6f8d184"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Stan Gudder"
+    ],
+    "locator": "Section 2, p. 6, first paragraph after the proof of Theorem 2.1, specifically the converse of part (i). Conditions (1) and (2) are on p. 5.",
+    "path": "README.md",
+    "prior_credit": "Gudder proved that uniform attenuation implies conditional randomness and established equivalence for sharp observables in Theorem 2.1. TrureTuring proved the converse for all finite POVMs in finite dimension.",
+    "revision": "9ba66444ed3711d92b58dcf247b23f1789432fa9",
+    "sha256": "69e4c44a80f05b8a2dff842778cf12585d0ef2ce4d0208451b34ea361e143537"
+  },
+  "source_digest": "69e4c44a80f05b8a2dff842778cf12585d0ef2ce4d0208451b34ea361e143537",
+  "sources": {
+    "README.md": {
+      "sha256": "69e4c44a80f05b8a2dff842778cf12585d0ef2ce4d0208451b34ea361e143537"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder MatrixOrder Matrix.Norms.L2Operator\n\ndef gudderIsPOVM {d k : ℕ} (A : Fin k → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  (∀ x, (A x).PosSemidef) ∧ ∑ x, A x = 1\n\nnoncomputable def gudderSequentialProduct {d : ℕ}\n    (E F : Matrix (Fin d) (Fin d) ℂ) : Matrix (Fin d) (Fin d) ℂ :=\n  CFC.sqrt E * F * CFC.sqrt E\n\ndef wishpool_target_prop : Prop :=\n  ∀ (d m n : ℕ) (A : Fin m → Matrix (Fin d) (Fin d) ℂ)\n    (B : Fin n → Matrix (Fin d) (Fin d) ℂ),\n    0 < m → 0 < n → gudderIsPOVM A → gudderIsPOVM B →\n    ((∀ y, (∑ x, gudderSequentialProduct (A x) (B y)) = (1 / n : ℂ) • 1) ∧\n      (∀ x, (∑ y, gudderSequentialProduct (B y) (A x)) = (1 / m : ℂ) • 1)) →\n    ∀ x y, gudderSequentialProduct (A x) (B y) = (1 / n : ℂ) • A x ∧\n      gudderSequentialProduct (B y) (A x) = (1 / m : ℂ) • B y\n",
+    "state": "preparing",
+    "target_digest": "f75b56b170c6530cdae17dcd25ebce89cfc0f6b9c4ed77e59835b7bcf6f8d184"
+  },
+  "target_id": "proposition"
+}
