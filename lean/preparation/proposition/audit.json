@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "All natural dimensions are included. In dimension zero the unique operator gives the zero-size matrix and the operator identities hold automatically.",
+      "clause": "ambient-space-and-observables",
+      "conclusion": "All outcome pairs from these two indexed families are subject to the two attenuation equations in the target.",
+      "definitions": "Choose an orthonormal basis of H and bijections from the outcome sets to Fin m and Fin n. The identity operator becomes the identity matrix.",
+      "dependencies": "An orthonormal basis and finite reindexing preserve operator products, positivity, sums, the positive square root and the identity.",
+      "hypotheses": "Both arbitrary families become POVMs through the normalization and positivity implications appearing immediately after their binders.",
+      "nonvacuity": "The one-dimensional scalar identity families already provide examples of the quantified observables with positive outcome counts.",
+      "quantifiers": "The target universally binds d, m, n and both outcome-indexed families of complex matrices on the same dimension.",
+      "scope_and_credit": "Gudder fixes the finite-dimensional complex setting and finite observables in Section 1, pp. 1–3. The target writes that setting in matrix coordinates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single outcome is allowed on either side. The lower bounds keep both index types inhabited even for dimension zero.",
+      "clause": "positive-outcome-counts",
+      "conclusion": "Both directions of attenuation retain the reciprocal of the second observed family’s outcome count.",
+      "definitions": "Fin m and Fin n have cardinalities m and n. The denominators in the target are their coercions into the complex scalars.",
+      "dependencies": "The same finite outcome indexing supplies the sums, universal effect indices and corresponding reciprocal scalars.",
+      "hypotheses": "The two strict inequalities on natural counts match the displayed lower bounds and ensure nonzero scalar denominators.",
+      "nonvacuity": "For any positive m and n the scalar identity families I/m and I/n are finite POVMs and realize both conditioning equalities.",
+      "quantifiers": "The hypotheses 0 < m and 0 < n apply to the two independently quantified natural outcome counts.",
+      "scope_and_credit": "Section 2, p. 5 uses m and n as cardinalities and uses their reciprocals in Conditions (1) and (2).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero or singular effects are allowed. With a single outcome the normalization fixes its only effect to the identity.",
+      "clause": "positivity-and-normalization",
+      "conclusion": "The same POVM effects appear in the conditioned sums and as the first effects on the right-hand sides of the attenuation identities.",
+      "definitions": "A PSD family summing to the identity consists of effects in the interval from zero to the identity, since each complement is a sum of the other PSD effects.",
+      "dependencies": "Matrix positivity and summation in a common orthonormal basis implement the operator conditions in the source.",
+      "hypotheses": "The target invokes gudderIsPOVM on A and on B, imposing the positive-semidefinite and identity-sum conditions on both.",
+      "nonvacuity": "The scalar multiple I/k at each outcome is a PSD normalized family for every positive k, and is unsharp in positive dimension when k exceeds one.",
+      "quantifiers": "In each application of gudderIsPOVM positivity holds for every index and the sum runs over the whole outcome type.",
+      "scope_and_credit": "Gudder defines finite observables in Section 1, p. 2. Both general POVM hypotheses implement that definition in the converse question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A positive square root exists for the singular PSD case. A zero first effect gives a zero sandwich.",
+      "clause": "sequential-product",
+      "conclusion": "The exact same sandwich construction is used within both conditioned sums and in both termwise conclusion equations.",
+      "definitions": "For a PSD matrix E the continuous-functional-calculus square root is the positive square root. The matrix multiplication has order sqrt(E), F, sqrt(E).",
+      "dependencies": "The paper gives the positive-square-root construction on p. 2. The frozen target uses the Mathlib matrix CFC square root.",
+      "hypotheses": "The calls use POVM effects, so the first and second arguments are positive semidefinite matrices on the same space.",
+      "nonvacuity": "Taking identity effects gives the identity sequential product, and scalar multiples of the identity give nontrivial unsharp examples.",
+      "quantifiers": "The definition applies at each pair of outcomes, and the first matrix in each product supplies the two square-root factors.",
+      "scope_and_credit": "The product is Gudder’s source operation. Its matrix encoding preserves the order of the two measurements.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first sum has one term when m equals one. When n equals one, the right-hand side is the identity.",
+      "clause": "conditioned-b-after-a",
+      "conclusion": "This order supplies the premise associated with the termwise identity giving A x scaled by the reciprocal of n.",
+      "definitions": "The sum expands (B given A) at y into the sequential products with A first, and its scalar identity uses the count of B outcomes.",
+      "dependencies": "The source definition of conditioning on p. 3 and the first equation of Condition (2) on p. 5 yield exactly this sum identity.",
+      "hypotheses": "This is the first conjunct in the antecedent. It holds together with the identity for the opposite measurement order.",
+      "nonvacuity": "The POVMs with every A effect equal to I/m and every B effect equal to I/n give this conditioned identity for every B outcome.",
+      "quantifiers": "For each y in Fin n the summation runs over every x in Fin m, the outcome of the first measurement.",
+      "scope_and_credit": "This conjunct is the B-given-A half of Gudder’s Condition (2), used here as a hypothesis for the converse of Theorem 2.1(i).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The second sum has one term when n equals one. When m equals one, the right-hand side is the identity.",
+      "clause": "conditioned-a-after-b",
+      "conclusion": "This order supplies the premise associated with the termwise identity giving B y scaled by the reciprocal of m.",
+      "definitions": "The sum expands (A given B) at x into the sequential products with B first, and its scalar identity uses the count of A outcomes.",
+      "dependencies": "Conditioning with B in the first measurement position uses the p. 3 definition and the second equation of Condition (2) on p. 5.",
+      "hypotheses": "This is the second conjunct in the antecedent. It holds together with the identity for B given A.",
+      "nonvacuity": "The same uniform scalar POVMs satisfy this second conditioning identity for every A outcome.",
+      "quantifiers": "For each x in Fin m the summation runs over every y in Fin n, the outcome of the first measurement in this order.",
+      "scope_and_credit": "This conjunct is the A-given-B half of Gudder’s Condition (2), used here in the same two-order converse question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two equations retain their meaning with a one-element outcome set or with singular effects. The ambient dimension may be zero.",
+      "clause": "uniform-attenuation-converse",
+      "conclusion": "The target states Condition (2) implies Condition (1), with both equations inside the conclusion’s universal pair of binders.",
+      "definitions": "Uniform attenuation in this order gives the first effect A x scaled by 1/n. Exchanging the measurement order gives the first effect B y scaled by 1/m.",
+      "dependencies": "Section 2, p. 5 gives Conditions (1) and (2) and states the forward direction. The question on p. 6 supplies the reversed arrow.",
+      "hypotheses": "The arrow is from both conditioned uniformity equations for the two general finite POVMs to the pairwise attenuation equations.",
+      "nonvacuity": "Uniform scalar POVMs realize both antecedent equalities and both conclusion equalities, including pairs with unsharp effects.",
+      "quantifiers": "Both equations are required for every pair x in Fin m and y in Fin n under the preceding universally quantified families.",
+      "scope_and_credit": "Gudder asked for the converse of Theorem 2.1(i) and proved the forward implication and sharp-case equivalence. The fixed general converse is credited to TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9b822e778ccaae6c78f0c3d73fb2d0165f1d79d151b53f508c0501ed2c44e366",
+  "repository": "lean4human/L4H-20261209-200649-EBD6-GudderConditionalRandomnessUniformAttenuation",
+  "reviewer_operation": "site-review-EqwQ9_Y83BonD7LLItkHwZGWVwH995Fvwzlnj8e2Ggc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Lean target capture the converse asked by Gudder on p. 6. The clauses cover the finite-dimensional complex domain, the positive outcome counts, both finite POVM definitions, the sequential product and conditioning definitions on pp. 2–3, both halves of Condition (2), and both termwise equalities of Condition (1) on p. 5. The implication runs from Condition (2) to Condition (1) for arbitrary finite POVMs. The separate wording about Theorem 2.1(ii) and the Section 4 topics have dedicated source coordinates.",
+  "source_digest": "69e4c44a80f05b8a2dff842778cf12585d0ef2ce4d0208451b34ea361e143537",
+  "target_id": "proposition"
+}

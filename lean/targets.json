@@ -24,6 +24,30 @@
           "value": "这一蕴含关系说明在两个测量顺序中，条件观测量的均匀性是否足以使每一项序贯积都按固定比例衰减其首个效应。它与 Gudder 已证的正向蕴含一起，给出一般有限正算子值测度的等价判据。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension zero gives the unique zero-size operator. A one-outcome POVM consists of the identity. Singular and zero effects are allowed by the POVM definition.",
+        "correspondence": {
+          "conclusion": "For every pair of outcomes the product with A first is A x scaled by 1/n and the product with B first is B y scaled by 1/m.",
+          "correspondence": "An orthonormal basis identifies H with finite complex coordinates, and two finite bijections identify the outcome sets with Fin m and Fin n. The displayed operator identities become the exact two sums and two equalities in Lean.",
+          "definitions": "Section 1, pp. 2–3 defines the indexed finite observable, the positive-square-root sequential product, and the sum over the first observed outcome.",
+          "hypotheses": "The counts m and n are positive. Both effect families are PSD and normalized. Each conditioned observable has uniform effects in its own outcome type.",
+          "reviewer": "site-review-EqwQ9_Y83BonD7LLItkHwZGWVwH995Fvwzlnj8e2Ggc",
+          "scope": "The registered question is the general-POVM converse of part (i). The part (ii) wording and the research questions in Section 4 have their own source coordinates.",
+          "source_statement": "Section 2, p. 6, first paragraph after the proof of Theorem 2.1 asks for the converse of part (i). The two numbered conditions and the theorem occur on p. 5."
+        },
+        "dependencies": "The target uses the Mathlib matrix PSD predicate, identity, finite sums, complex scalar multiplication and CFC square root. The pinned TrureTuring theorem is used by the proof file.",
+        "domains": "All finite-dimensional complex Hilbert spaces, two independently indexed finite POVMs and positive outcome counts. The target uses matrices and finite index types.",
+        "evidence": {
+          "audit_sha256": "821b53c10d2e5104ccb0bf3bd2b26bf8593635aeb570067e24757eceb651f5b2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9b822e778ccaae6c78f0c3d73fb2d0165f1d79d151b53f508c0501ed2c44e366"
+        },
+        "nonvacuity": "Gudder’s p. 16 scalar examples use every A effect equal to I/m and every B effect equal to I/n. They realize the antecedent in positive dimension and admit unsharp effects.",
+        "preparer": "site-publication-9ba66444ed3711d92b58dcf247b23f1789432fa9",
+        "reviewer": "site-review-EqwQ9_Y83BonD7LLItkHwZGWVwH995Fvwzlnj8e2Ggc",
+        "source_sha256": "69e4c44a80f05b8a2dff842778cf12585d0ef2ce4d0208451b34ea361e143537",
+        "target_digest": "f75b56b170c6530cdae17dcd25ebce89cfc0f6b9c4ed77e59835b7bcf6f8d184"
+      },
       "source": {
         "authors": [
           "Stan Gudder"
@@ -34,7 +58,7 @@
         "revision": "9ba66444ed3711d92b58dcf247b23f1789432fa9",
         "sha256": "69e4c44a80f05b8a2dff842778cf12585d0ef2ce4d0208451b34ea361e143537"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f75b56b170c6530cdae17dcd25ebce89cfc0f6b9c4ed77e59835b7bcf6f8d184"
     }
   }
